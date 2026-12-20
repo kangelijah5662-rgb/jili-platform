@@ -1,0 +1,26 @@
+{
+  "id": "xiaohongshu-publisher",
+  "name": "小红书发布",
+  "version": "1.0.0",
+  "description": "沉淀小红书内容草稿，调用底盘 AI 生成标题与正文，并支持计划发布与后续接入真实发布链路",
+  "author": "积力团队",
+  "icon": "📝",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "xhs-publisher:list-drafts",
+    "xhs-publisher:add-draft",
+    "xhs-publisher:update-draft",
+    "xhs-publisher:delete-draft",
+    "xhs-publisher:generate-draft",
+    "xhs-publisher:import-from-monitor",
+    "xhs-publisher:create-schedule-task",
+    "xhs-publisher:get-stats",
+    "xhs-publisher:list-orders",
+    "xhs-publisher:create-order",
+    "xhs-publisher:update-order",
+    "xhs-publisher:delete-order"
+  ],
+  "ctx_requires": ["storage", "ipc", "logger", "ai"],
+  "optional_skills": ["knowledge-base", "scheduler", "xiaohongshu-monitor"]
+}

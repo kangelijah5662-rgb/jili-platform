@@ -1,0 +1,27 @@
+{
+  "id": "xiaohongshu-monitor",
+  "name": "小红书内容监控",
+  "version": "1.0.0",
+  "description": "维护关键词监控池、沉淀笔记内容池，并通过底盘 AI 生成笔记摘要和监控简报，为后续发布、选题、知识库提供输入",
+  "author": "积力团队",
+  "icon": "📕",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "xhs-monitor:list-keywords",
+    "xhs-monitor:add-keyword",
+    "xhs-monitor:delete-keyword",
+    "xhs-monitor:list-notes",
+    "xhs-monitor:add-note",
+    "xhs-monitor:bulk-import",
+    "xhs-monitor:delete-note",
+    "xhs-monitor:summarize-note",
+    "xhs-monitor:build-brief",
+    "xhs-monitor:save-brief-to-kb",
+    "xhs-monitor:create-brief-task",
+    "xhs-monitor:get-stats",
+    "xhs-monitor:seed-sample"
+  ],
+  "ctx_requires": ["storage", "ipc", "logger", "ai"],
+  "optional_skills": ["knowledge-base", "scheduler"]
+}

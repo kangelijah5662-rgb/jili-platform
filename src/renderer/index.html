@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+  <title>积力智能运营系统</title>
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body class="workbench-shell">
+  <div class="app-bg app-bg-one"></div>
+  <div class="app-bg app-bg-two"></div>
+  <div class="app-frame">
+  <!-- 顶部状态栏 -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="brand-mark">J</div>
+      <div class="brand-copy">
+        <span class="logo">积力工作台</span>
+        <span class="version" id="version">v1.0.0</span>
+      </div>
+    </div>
+    <div class="top-bar-center">
+      <button class="command-hint" id="commandHint" type="button">⌘K 快速搜索、调度积木与页面</button>
+      <div class="tab-strip">
+        <div class="tab-bar" id="tabBar"></div>
+        <button class="tab-add" id="btnAddTab" title="新标签页">+</button>
+      </div>
+    </div>
+    <div class="top-bar-right">
+      <div class="topbar-stat">
+        <span class="stat-dot"></span>
+        <span id="aiStatusText">AI 运行中</span>
+      </div>
+      <div class="topbar-stat revenue">
+        <span>今日收益</span>
+        <span class="stat-val" id="topRevenue">¥0</span>
+      </div>
+      <div class="topbar-notify" id="topNotify" title="通知">
+        🔔
+        <span class="badge" id="notifyBadge" style="display:none">0</span>
+      </div>
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">就绪</span>
+    </div>
+  </div>
+
+  <!-- 主体三区布局 -->
+  <div class="main-layout">
+    <!-- 左侧导航 -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-overline">Workspace</div>
+        <div class="sidebar-name">企业智能运营底盘</div>
+        <div class="sidebar-note">像积木一样插入能力，像文档一样管理知识，像命令台一样调用动作。</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">平台</div>
+        <div class="nav-item active" data-nav="dashboard"><span class="nav-icon">📊</span>工作台</div>
+        <div class="nav-item" data-nav="connectors"><span class="nav-icon">🔌</span>连接器</div>
+        <div class="nav-item" data-nav="skills"><span class="nav-icon">🧩</span>积木仓库</div>
+        <div class="nav-item" data-nav="skill-usage"><span class="nav-icon">🧰</span>积木使用区</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">系统</div>
+        <div class="nav-item" data-nav="logs"><span class="nav-icon">📈</span>数据中心</div>
+        <div class="nav-item" data-nav="settings"><span class="nav-icon">⚙️</span>设置</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-chip">Desktop Native</div>
+        <div class="sidebar-chip">AI Orchestration</div>
+      </div>
+    </div>
+
+    <!-- 中间内容区 -->
+    <div class="content-area" id="contentArea">
+      <!-- Dashboard 默认显示 -->
+      <div id="dashboardPage">
+        <!-- 收益横幅 -->
+        <div class="dashboard">
+          <div class="dashboard-intro">
+            <div>
+              <div class="dashboard-eyebrow">运营驾驶舱</div>
+              <h1 class="dashboard-heading">把连接器、知识库、技能块放进同一张工作台</h1>
+              <p class="dashboard-copy">用更像飞书的协作感、Notion 的内容组织方式、Raycast 的调用效率来管理企业自动化能力。</p>
+            </div>
+            <div class="dashboard-command">⌘K 命令入口</div>
+          </div>
+          <div class="revenue-banner">
+            <div class="revenue-main">
+              <div class="label">今日总收益</div>
+              <div class="amount"><span>¥</span><span id="dashRevenue">0</span></div>
+            </div>
+            <div class="revenue-stats">
+              <div class="rev-stat">
+                <span class="val" id="dashOrders">0</span>
+                <div class="lbl">今日订单</div>
+              </div>
+              <div class="rev-stat">
+                <span class="val green" id="dashRecovered">0</span>
+                <div class="lbl">挽回订单</div>
+              </div>
+              <div class="rev-stat">
+                <span class="val" id="dashRate">0%</span>
+                <div class="lbl">成功率</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 系统状态卡片 -->
+          <div class="status-cards">
+            <div class="status-card">
+              <div class="card-label">连接器</div>
+              <div class="card-value" id="connectorCount">0</div>
+              <div class="card-sub">个平台在线</div>
+            </div>
+            <div class="status-card">
+              <div class="card-label">技能块</div>
+              <div class="card-value" id="skillCount">0</div>
+              <div class="card-sub">个模块运行中</div>
+            </div>
+            <div class="status-card">
+              <div class="card-label">AI 状态</div>
+              <div class="card-value" id="aiStatus">🟢</div>
+              <div class="card-sub" id="aiStatusSub">就绪</div>
+            </div>
+            <div class="status-card">
+              <div class="card-label">系统状态</div>
+              <div class="card-value" id="sysStatus">🟢</div>
+              <div class="card-sub">运行正常</div>
+            </div>
+          </div>
+
+          <!-- 技能块控制区 -->
+          <div class="section-header">
+            <div class="section-title">技能块控制台</div>
+            <div class="section-more" onclick="navigateTo('skills')">查看全部 →</div>
+          </div>
+          <div class="skill-cards" id="dashSkillCards">
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-icon">🔥</span>
+                <div class="skill-toggle on" id="toggle-refund"></div>
+              </div>
+              <div class="skill-name">退单挽回助手</div>
+              <div class="skill-status"><span class="dot"></span>运行中</div>
+              <div class="skill-stats">
+                <div class="skill-stat"><div class="v" id="sk-refund-count">0</div><div class="l">今日执行</div></div>
+                <div class="skill-stat"><div class="v" id="sk-refund-rate">—</div><div class="l">成功率</div></div>
+              </div>
+              <div class="skill-actions">
+                <button class="btn-sm primary">查看</button>
+                <button class="btn-sm">配置</button>
+                <button class="btn-sm">日志</button>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-icon">💬</span>
+                <div class="skill-toggle on" id="toggle-review"></div>
+              </div>
+              <div class="skill-name">评论回复助手</div>
+              <div class="skill-status"><span class="dot"></span>运行中</div>
+              <div class="skill-stats">
+                <div class="skill-stat"><div class="v" id="sk-review-count">0</div><div class="l">今日执行</div></div>
+                <div class="skill-stat"><div class="v" id="sk-review-rate">—</div><div class="l">满意度</div></div>
+              </div>
+              <div class="skill-actions">
+                <button class="btn-sm primary">查看</button>
+                <button class="btn-sm">配置</button>
+                <button class="btn-sm">日志</button>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-icon">📦</span>
+                <div class="skill-toggle" id="toggle-order"></div>
+              </div>
+              <div class="skill-name">订单监控助手</div>
+              <div class="skill-status"><span class="dot off"></span>未启用</div>
+              <div class="skill-stats">
+                <div class="skill-stat"><div class="v">—</div><div class="l">今日执行</div></div>
+                <div class="skill-stat"><div class="v">—</div><div class="l">异常数</div></div>
+              </div>
+              <div class="skill-actions">
+                <button class="btn-sm primary">启用</button>
+                <button class="btn-sm">配置</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 实时动态 -->
+          <div class="section-header">
+            <div class="section-title">实时动态</div>
+          </div>
+          <div class="activity-list" id="activityList">
+            <div class="activity-item">
+              <span class="activity-time">刚刚</span>
+              <span class="activity-dot" style="background:var(--success)"></span>
+              <span class="activity-text">系统启动完成，所有模块就绪</span>
+              <span class="activity-badge info">系统</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧Webview区 -->
+    <div class="webview-area" id="webviewArea">
+      <div class="wv-toolbar" id="wvToolbar" style="display:none">
+        <button class="wv-btn" id="wvBack" title="后退">‹</button>
+        <button class="wv-btn" id="wvForward" title="前进">›</button>
+        <button class="wv-btn" id="wvRefresh" title="刷新">↻</button>
+        <div class="wv-url-bar">
+          <div class="wv-progress" id="wvProgress" style="width:0%"></div>
+          <span class="wv-url-text" id="wvUrlText">about:blank</span>
+        </div>
+      </div>
+      <div class="webview-placeholder" id="webviewPlaceholder">
+        <div class="placeholder-icon">🌐</div>
+        <div class="placeholder-text">点击 + 打开后台页面</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- URL输入弹窗 -->
+  <div class="modal-overlay" id="urlModal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-title">打开后台页面</div>
+      <input class="modal-input" id="urlInput" type="text" placeholder="输入URL，如 https://mms.meituan.com" />
+      <div class="modal-btns">
+        <button class="modal-btn cancel" id="urlCancel">取消</button>
+        <button class="modal-btn confirm" id="urlConfirm">打开</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay command-overlay" id="commandPalette" style="display:none">
+    <div class="command-box">
+      <div class="command-box-head">
+        <div class="command-box-title">命令中心</div>
+        <div class="command-box-tip">输入页面、积木、连接器名称，回车即可执行</div>
+      </div>
+      <input class="command-input" id="commandInput" type="text" placeholder="例如：知识库、连接器、设置、插入知识库" />
+      <div class="command-results" id="commandResults"></div>
+    </div>
+  </div>
+
+  <script src="./scripts/event-bus.js"></script>
+  <script src="./scripts/main.js"></script>
+</div>
+</body>
+</html>

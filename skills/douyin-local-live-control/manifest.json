@@ -1,0 +1,32 @@
+{
+  "id": "douyin-local-live-control",
+  "name": "抖音本地生活直播控场",
+  "version": "1.0.0",
+  "description": "围绕抖音本地生活直播场景，管理直播主题、高频问题、控场话术和实时提醒，让主播和场控更稳地推进直播节奏",
+  "author": "积力团队",
+  "icon": "🎙️",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "douyin-live:inject-script",
+    "douyin-live:list-sessions",
+    "douyin-live:save-session",
+    "douyin-live:list-questions",
+    "douyin-live:add-question",
+    "douyin-live:bulk-import-questions",
+    "douyin-live:update-question",
+    "douyin-live:delete-question",
+    "douyin-live:suggest-answer",
+    "douyin-live:list-scripts",
+    "douyin-live:generate-script",
+    "douyin-live:generate-product-pitch",
+    "douyin-live:save-script",
+    "douyin-live:list-reminders",
+    "douyin-live:generate-reminders",
+    "douyin-live:update-reminder",
+    "douyin-live:get-stats",
+    "douyin-live:seed-sample"
+  ],
+  "ctx_requires": ["storage", "ipc", "logger", "ai"],
+  "optional_skills": ["knowledge-base", "scheduler", "ai-reply"]
+}

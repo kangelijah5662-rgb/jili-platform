@@ -1,0 +1,18 @@
+{
+  "id": "knowledge-base",
+  "name": "知识库管理",
+  "version": "1.0.0",
+  "description": "按租户隔离存储商家知识库条目，供 AI 评价回复等积木调用",
+  "author": "积力团队",
+  "icon": "📚",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "kb:list",
+    "kb:add",
+    "kb:update",
+    "kb:delete",
+    "kb:text"
+  ],
+  "ctx_requires": ["storage", "ipc", "logger"]
+}

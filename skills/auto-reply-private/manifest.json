@@ -1,0 +1,22 @@
+{
+  "id": "auto-reply-private",
+  "name": "私信自动回复",
+  "version": "1.0.0",
+  "description": "监控抖音/美团私信消息，结合知识库自动生成并发送回复，支持关键词触发、AI智能回复、人工接管",
+  "author": "积力团队",
+  "icon": "💬",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "auto-reply-private:inject-script",
+    "auto-reply-private:save-message",
+    "auto-reply-private:list-messages",
+    "auto-reply-private:generate-reply",
+    "auto-reply-private:send-reply",
+    "auto-reply-private:get-config",
+    "auto-reply-private:set-config",
+    "auto-reply-private:get-stats"
+  ],
+  "ctx_requires": ["storage", "ipc", "bus", "logger", "ai"],
+  "optional_skills": ["knowledge-base"]
+}

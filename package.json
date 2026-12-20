@@ -1,0 +1,24 @@
+{
+  "name": "jili-platform",
+  "version": "1.0.0",
+  "description": "积力智能运营系统 · 基于 Electron 和 SQLite 的模块化商家运营工作台，集成知识库、任务调度、评价回复与经营报表。",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "test": "node scripts/test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.3",
+    "electron": "^41.0.4"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.8.0"
+  },
+  "repository": "github:kangelijah5662-rgb/jili-platform"
+}

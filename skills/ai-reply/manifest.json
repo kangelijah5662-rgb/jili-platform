@@ -1,0 +1,20 @@
+{
+  "id": "ai-reply",
+  "name": "AI客服回复",
+  "version": "1.0.0",
+  "description": "基于门店知识库和评价内容，直接调用底盘 AI 生成 3 条风格各异的回复候选，支持抖音/美团评价与自定义 Prompt",
+  "author": "积力团队",
+  "icon": "🤖",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "ai-reply:generate",
+    "ai-reply:get-config",
+    "ai-reply:set-config",
+    "ai-reply:get-prompt",
+    "ai-reply:set-prompt",
+    "ai-reply:test"
+  ],
+  "ctx_requires": ["storage", "ipc", "logger", "ai"],
+  "optional_skills": ["knowledge-base"]
+}

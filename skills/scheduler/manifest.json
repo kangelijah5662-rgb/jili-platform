@@ -1,0 +1,20 @@
+{
+  "id": "scheduler",
+  "name": "定时任务",
+  "version": "1.0.0",
+  "description": "为其他积木提供定时/周期执行能力，支持 cron 表达式和简单间隔，任务持久化到本地",
+  "author": "积力团队",
+  "icon": "⏰",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "scheduler:list",
+    "scheduler:add",
+    "scheduler:remove",
+    "scheduler:enable",
+    "scheduler:disable",
+    "scheduler:run-now",
+    "scheduler:logs"
+  ],
+  "ctx_requires": ["storage", "ipc", "bus", "logger"]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "douyin-product-seo",
+  "name": "抖音商品SEO优化",
+  "version": "1.0.0",
+  "description": "自动监控抖音来客商品卡数据，检查获客卡健康状态，AI生成标题优化建议，支持浏览器自动执行",
+  "author": "积力团队",
+  "icon": "📈",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "douyin-seo:daily-scan",
+    "douyin-seo:check-health",
+    "douyin-seo:analyze-title",
+    "douyin-seo:suggest-title",
+    "douyin-seo:apply-title",
+    "douyin-seo:get-report",
+    "douyin-seo:get-config",
+    "douyin-seo:set-config"
+  ],
+  "ctx_requires": ["storage", "ipc", "logger", "bus", "ai"],
+  "optional_skills": ["scheduler"]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "report-douyin",
+  "name": "抖音数据复盘",
+  "version": "1.0.0",
+  "description": "巡航采集抖音来客经营数据（交易/流量/商品），AI生成全量经营复盘报告",
+  "author": "积力团队",
+  "icon": "📊",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "report-douyin:inject-script",
+    "report-douyin:save-section",
+    "report-douyin:generate",
+    "report-douyin:get",
+    "report-douyin:list"
+  ],
+  "ctx_requires": ["storage", "ipc", "bus", "logger"]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "meituan-report",
+  "name": "美团数据复盘",
+  "version": "1.0.0",
+  "description": "巡航采集美团商家经营数据（交易/流量/评价），AI生成全量经营复盘报告",
+  "author": "积力团队",
+  "icon": "🍊",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "meituan-report:inject-script",
+    "meituan-report:save-section",
+    "meituan-report:generate",
+    "meituan-report:get",
+    "meituan-report:list"
+  ],
+  "ctx_requires": ["storage", "ipc", "bus", "logger"]
+}

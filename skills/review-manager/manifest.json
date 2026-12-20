@@ -1,0 +1,21 @@
+{
+  "id": "review-manager",
+  "name": "评价管理",
+  "version": "1.0.0",
+  "description": "采集抖音/美团评价，直接调用底盘AI生成回复，支持批量处理和定时采集",
+  "author": "积力团队",
+  "icon": "⭐",
+  "type": "skill",
+  "jili_version": ">=1.0.0",
+  "ipc": [
+    "review:fetch",
+    "review:list",
+    "review:reply",
+    "review:batch-reply",
+    "review:mark-replied",
+    "review:delete",
+    "review:stats"
+  ],
+  "ctx_requires": ["storage", "ipc", "bus", "logger", "ai"],
+  "optional_skills": ["knowledge-base", "scheduler"]
+}
